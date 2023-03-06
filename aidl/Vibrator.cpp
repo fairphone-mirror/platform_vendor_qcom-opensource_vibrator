@@ -390,6 +390,10 @@ int LedVibratorDevice::on(int32_t timeoutMs) {
         if (ret < 0)
             goto error;
 
+        snprintf(file, sizeof(file), "%s/%s", AW_DEVICE, "index");
+        ret = write_value(file, "4");
+        if (ret < 0)
+            goto error;
 
         snprintf(file, sizeof(file), "%s/%s", AW_DEVICE, "duration");
         snprintf(value, sizeof(value), "%u\n", timeoutMs);
@@ -437,6 +441,12 @@ int LedVibratorDevice::off()
     {
         snprintf(file, sizeof(file), "%s/%s", AW_DEVICE, "activate");
         ret = write_value(file, "0");
+
+        snprintf(file, sizeof(file), "%s/%s", AW_DEVICE, "index");
+        ret = write_value(file, "1");
+        if (ret < 0)
+            return ret;
+
         return ret;
     }
 
