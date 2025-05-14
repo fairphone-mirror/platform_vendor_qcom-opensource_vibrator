@@ -368,6 +368,7 @@ LedVibratorDevice::LedVibratorDevice() {
 
     mDetected = false;
     vibrator_dev = VIB_ALL;
+
     snprintf(devicename, sizeof(devicename), "%s/%s", LED_DEVICE, "activate");
     fd = TEMP_FAILURE_RETRY(open(devicename, O_RDWR));
     if (fd < 0) {
@@ -448,27 +449,13 @@ static int write_aw_value(const char *file, const char *value) {
 }
 
 
+
+
 int LedVibratorDevice::on(int32_t timeoutMs) {
     char file[PATH_MAX];
     char value[32];
     int ret;
-    ALOGE("AwVibrator on time = %d,vibrator_dev:%d ",timeoutMs,vibrator_dev);
-
-    if(0==(vibrator_dev & VIB_AW))
-    {
-        char devicename[PATH_MAX];
-        int fd;
-        snprintf(devicename, sizeof(devicename), "%s/%s", AW_DEVICE, "activate");
-        fd = TEMP_FAILURE_RETRY(open(devicename, O_RDWR));
-        if (fd < 0) {
-	    ALOGE("vibrator open %s failed, errno = %d", devicename, errno);
-        }else{
-		vibrator_dev |= VIB_AW;
-	}
-       ALOGE("AwVibrator vibrator_dev = %d ",vibrator_dev);
-    }
-    
-   
+    ALOGD("AwVibrator on time = %d ",timeoutMs);
     if(vibrator_dev & VIB_AW)
     {
         ALOGD("AwVibrator time = %d ",timeoutMs);
